@@ -2,10 +2,6 @@
 import json
 
 
-def todo(name):
-    raise NotImplementedError(f"Complete {name} in lab.py · 请在 lab.py 补全 {name}")
-
-
 def dot(a, b):
     return sum(x*y for x, y in zip(a, b, strict=True))
 
@@ -17,8 +13,7 @@ def lab19(rng):
     for a in (2, 1.5, 1.3, 0):
         edge = a*weight
         z = edge+.3+.1-.6
-        # TODO logit · See README.md for the exercise.
-        rows.append(dict(activation=a, edge=edge, input=z, logit=todo("logit")))
+        rows.append(dict(activation=a, edge=edge, input=z, logit=2*z if z > .5 else 0))
     return rows
 
 
